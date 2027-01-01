@@ -65,6 +65,13 @@ providers:
       issuer:
       options:
         scope: ['openid', 'email', 'profile']
+  anyoauth:
+    enabled: false
+    client_id: ''
+    client_secret: ''
+    options:
+      provider: 'google'
+      scope: ['profile']
 
 admin:
   enabled: true
@@ -134,3 +141,10 @@ admin:
       issuer:
       options:
         scope: ['openid', 'email', 'profile']
+    anyoauth:
+      enabled: false
+      client_id: ''
+      client_secret: ''
+      options:
+        provider: 'google'
+        scope: ['profile']

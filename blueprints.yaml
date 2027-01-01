@@ -1006,3 +1006,115 @@ form:
           style: vertical
           content: '[<i class="fa fa-book"></i> Okta for OAuth2](https://github.com/foxworth42/oauth2-okta?target=_blank)'
           markdown: true
+
+    anyoauth:
+      type: fieldset
+      title: AnyOAuth
+      collapsible: true
+
+      fields:
+
+        anyoauth_columns:
+          type: columns
+
+          fields:
+
+            anyoauth_column_left:
+              type: column
+
+              fields:
+
+                anyoauth.site:
+                  type: display
+                  style: vertical
+                  content: '<h3>Site</h3>'
+
+                providers.anyoauth.enabled:
+                  type: toggle
+                  label: Enabled
+                  highlight: 1
+                  default: 0
+                  options:
+                    1: Enabled
+                    0: Disabled
+                  validate:
+                    type: bool
+
+                providers.anyoauth.client_id:
+                  type: text
+                  label: PLUGIN_LOGIN_OAUTH2.CLIENT_ID
+
+                providers.anyoauth.client_secret:
+                  type: text
+                  label: PLUGIN_LOGIN_OAUTH2.CLIENT_SECRET
+
+                providers.anyoauth.options.provider:
+                  type: select
+                  label: PLUGIN_LOGIN_OAUTH2_EXTRAS.ANYOAUTH.PROVIDER
+                  help: PLUGIN_LOGIN_OAUTH2_EXTRAS.ANYOAUTH.PROVIDER_HELP
+                  default: google
+                  options:
+                    google: Google
+                    github: GitHub
+                    email: Email
+
+                providers.anyoauth.options.scope:
+                  type: selectize
+                  size: large
+                  label: PLUGIN_LOGIN_OAUTH2.SCOPE
+                  classes: fancy
+                  validate:
+                    type: commalist
+
+            anyoauth_column_right:
+              type: column
+
+              fields:
+
+                anyoauth.admin:
+                  type: display
+                  style: vertical
+                  content: '<h3>Admin</h3>'
+
+                admin.providers.anyoauth.enabled:
+                  type: toggle
+                  label: Enabled
+                  highlight: 1
+                  default: 0
+                  options:
+                    1: Enabled
+                    0: Disabled
+                  validate:
+                    type: bool
+
+                admin.providers.anyoauth.client_id:
+                  type: text
+                  label: PLUGIN_LOGIN_OAUTH2.CLIENT_ID
+
+                admin.providers.anyoauth.client_secret:
+                  type: text
+                  label: PLUGIN_LOGIN_OAUTH2.CLIENT_SECRET
+
+                admin.providers.anyoauth.options.provider:
+                  type: select
+                  label: PLUGIN_LOGIN_OAUTH2_EXTRAS.ANYOAUTH.PROVIDER
+                  help: PLUGIN_LOGIN_OAUTH2_EXTRAS.ANYOAUTH.PROVIDER_HELP
+                  default: google
+                  options:
+                    google: Google
+                    github: GitHub
+                    email: Email
+
+                admin.providers.anyoauth.options.scope:
+                  type: selectize
+                  size: large
+                  label: PLUGIN_LOGIN_OAUTH2.SCOPE
+                  classes: fancy
+                  validate:
+                    type: commalist
+
+        providers.anyoauth.description:
+          type: display
+          style: vertical
+          content: '[<i class="fa fa-book"></i> AnyOAuth](https://anyoauth.com/integrations/?target=_blank)'
+          markdown: true
