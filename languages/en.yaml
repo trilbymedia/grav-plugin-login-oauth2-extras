@@ -8,3 +8,6 @@ PLUGIN_LOGIN_OAUTH2_EXTRAS:
   USERDATA_EMAIL: "Email key"
   OKTA:
     ISSUER: "Issuer"
+  ANYOAUTH:
+    PROVIDER: "Upstream provider"
+    PROVIDER_HELP: "Which provider AnyOAuth should use for this login: google (default), github or email."

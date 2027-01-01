@@ -16,6 +16,7 @@ Currently the plugin supports the following providers:
 * **Patreon** - https://docs.patreon.com/#oauth
 * **Keycloak** - https://github.com/stevenmaguire/oauth2-keycloak
 * **Okta** - https://github.com/foxworth42/oauth2-okta
+* **AnyOAuth** - https://anyoauth.com/integrations/
 
 If you wish to add a new provider, please open a pull request against this repo.
 
@@ -271,3 +272,17 @@ Note that if you use the admin plugin, a file with your configuration, and named
 | client_secret | The **Client Secret** Provided by Okta when you register an application for OAuth2 authentication | `` |
 | issuer | The **Issuer** Provided by Okta when you register an application for OAuth2 authentication | `` |
 | scope | An array of strings that define the OAuth2 scope. These can enable retrieving more data, but often require more permissions | default: `['openid', 'email', 'profile']` |
+
+#### AnyOAuth
+
+AnyOAuth is an OAuth 2.0 broker that adds Google, GitHub and passwordless email sign-in with one integration. The provider uses OAuth 2.0 with PKCE (S256) and accepts the normalized profile returned by `https://api.anyoauth.com/v1/profile`.
+
+Create the app in your AnyOAuth project with callback URL `https://your-site/task:callback.oauth2` (or the admin callback shown in your Login OAuth2 configuration).
+
+|Key                   |Description                 | Values |
+|:---------------------|:---------------------------|:-------|
+| enabled | Enable or disable this specific provider. This stops its showing as an valid login option | `true` \| [default: `false`] |
+| client_id | The **Client ID** Provided by AnyOAuth when you register an application for OAuth2 authentication | `<string>` |
+| client_secret | The **Client Secret** Provided by AnyOAuth when you register an application for OAuth2 authentication | `<string>` |
+| provider | The upstream provider AnyOAuth should use | `google` \| `github` \| `email` [default: `google`] |
+| scope | An array of strings that define the OAuth2 scope | default: `['profile']` |
